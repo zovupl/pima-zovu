@@ -67,7 +67,7 @@ button:disabled{opacity:.35;cursor:default}
 .sw button{flex:none;width:38px;height:38px;border-radius:50%;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(17,17,17,.12);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
 .sw button:active{transform:scale(.9)}
 .sw button.sel{outline-color:var(--ink)}
-.sw .gap{width:1px;background:var(--sand2);margin:4px 2px}
+.sw .gap{width:1px;background:var(--sand2);margin:4px 2px}.dgl{font-size:12px;color:var(--muted);margin:8px 0 0}.dgl:first-child{margin-top:0}.seg.mods{display:grid;grid-template-columns:1fr 1fr}.send{flex:none}#nDek small{font-weight:400;color:var(--muted);margin-left:4px}
 .seg{display:flex;background:var(--sand);border-radius:999px;padding:3px}
 .seg button{flex:1;min-height:34px;border-radius:999px;font-weight:600;font-size:13.5px;padding:0 6px;transition:background .2s,color .2s}
 .seg button.sel{background:var(--ink);color:var(--bg)}
@@ -123,7 +123,7 @@ button:disabled{opacity:.35;cursor:default}
   </header>
   <main class="main">
     <div class="stage" id="stage">
-      <img class="sc" src="img/pokoj.jpg" alt="Biurko woodRISE Light w pokoju; widok zmienia się razem z wybranymi opcjami" width="1400" height="1400">
+      <img class="sc" src="img/pokoj.jpg" alt="Biurko w pokoju; widok zmienia się razem z wybranymi opcjami" width="1400" height="1400">
       <div class="grp" id="gS"></div>
       <div class="grp" id="gR"></div>
       <div class="grp" id="gT"></div>
@@ -135,24 +135,24 @@ button:disabled{opacity:.35;cursor:default}
         <button class="sel" data-p="blat" role="tab">Blat</button><button data-p="obr" role="tab">Obróbka</button><button data-p="stel" role="tab">Stelaż</button>
       </div>
       <div class="pane sel" id="p-blat">
-        <div class="row"><div class="lb">Dekor <b id="nDek"></b></div><div class="sw" data-set="dekor" role="radiogroup" aria-label="Dekor blatu"></div></div>
-        <div class="row"><div class="lb">Szerokość</div><div class="seg" data-set="w" role="radiogroup" aria-label="Szerokość blatu">
-          <button data-v="120" role="radio">120 cm</button><button data-v="140" class="sel" role="radio">140 cm</button><button data-v="160" role="radio">160 cm</button><button data-v="180" role="radio">180 cm</button></div></div>
-        <div class="row"><div class="lb">Głębokość</div><div class="seg" data-set="d" role="radiogroup" aria-label="Głębokość blatu">
-          <button data-v="70" class="sel" role="radio">70 cm</button><button data-v="80" role="radio">80 cm</button></div></div>
-        <p class="spec">Płyta <b>EGGER</b>, grubość <b>25 mm</b>, obrzeże <b>2 mm</b>. Blaty fornirowane: dąb naturalny i orzech amerykański, tylko 80 cm głębokości.</p>
+        <div class="row"><div class="lb">Model</div><div class="seg mods" data-set="mod" role="radiogroup" aria-label="Model biurka">
+          <button data-v="core" role="radio">moduCORE</button><button data-v="color" role="radio">coloRISE</button><button data-v="wood" class="sel" role="radio">woodRISE Light</button><button data-v="solid" role="radio">woodRISE Solid</button></div>
+          <p class="spec" id="modTx"></p></div>
+        <div class="row"><div class="lb">Dekor <b id="nDek"></b></div><div id="dekBox"></div></div>
+        <div class="row"><div class="lb">Szerokość</div><div class="seg" data-set="w" role="radiogroup" aria-label="Szerokość blatu"></div></div>
+        <div class="row"><div class="lb">Głębokość</div><div class="seg" data-set="d" role="radiogroup" aria-label="Głębokość blatu"></div></div>
         <div class="row"><div class="lb">Monitory na blacie</div><div class="seg" data-set="mon" role="radiogroup" aria-label="Monitory na blacie">
           <button data-v="0" class="sel" role="radio">Brak</button><button data-v="1" role="radio">1</button><button data-v="2" role="radio">2</button><button data-v="3" role="radio">3</button></div></div>
         <div class="list"><button class="it tg" data-t="klaw" aria-pressed="false"><span class="tx"><b>Klawiatura i mysz</b></span><span class="sw2"></span></button><button class="it tg" data-t="forbo" aria-pressed="false"><span class="tx"><b>Mata Forbo wklejona w blat</b><small>Linoleum meblowe we frezowanej kieszeni, równo z blatem</small></span><span class="sw2"></span></button><button class="it tg" data-t="led" aria-pressed="false"><span class="tx"><b>Podświetlenie LED</b><small>Ciepła taśma pod tylną krawędzią blatu, światło na ścianę</small></span><span class="sw2"></span></button></div>
       </div>
       <div class="pane" id="p-obr">
-        <div class="row"><div class="lb">Narożniki</div><div class="seg" data-set="nar" role="radiogroup" aria-label="Narożniki">
+        <div class="row" id="rNar"><div class="lb">Narożniki</div><div class="seg" data-set="nar" role="radiogroup" aria-label="Narożniki">
           <button data-v="p" class="sel" role="radio">Proste</button><button data-v="r" role="radio">Zaokrąglone R80</button></div></div>
         <div class="row"><div class="lb">Przepusty na kable</div><div class="seg" data-set="pt" role="radiogroup" aria-label="Przepusty na kable">
-          <button data-v="0" class="sel" role="radio">Brak</button><button data-v="o" role="radio">Okrągłe Ø80</button><button data-v="p" role="radio">Prostokątne</button></div>
+          <button data-v="0" class="sel" role="radio">Brak</button><button data-v="o" role="radio">Okrągłe Ø80</button><button data-v="p" id="ptP" role="radio">Prostokątne</button></div>
           <div class="seg sub" id="pnRow" data-set="pn" role="radiogroup" aria-label="Liczba przepustów">
           <button data-v="1" class="sel" role="radio">Jeden, z prawej</button><button data-v="2" role="radio">Dwa, po obu stronach</button></div></div>
-        <div class="row"><div class="lb">Mediaport w blacie</div><div class="seg" data-set="med" role="radiogroup" aria-label="Mediaport">
+        <div class="row" id="rMed"><div class="lb">Mediaport w blacie</div><div class="seg" data-set="med" role="radiogroup" aria-label="Mediaport">
           <button data-v="0" class="sel" role="radio">Brak</button><button data-v="g" role="radio">Gniazdo potrójne</button><button data-v="i" role="radio">Ładowarka indukcyjna</button></div>
           <div class="seg sub" id="gpRow" data-set="gp" role="radiogroup" aria-label="Miejsce w blacie"><button data-v="L" role="radio">Z lewej</button><button data-v="S" role="radio">Na środku</button><button data-v="P" class="sel" role="radio">Z prawej</button></div>
           <div id="gnRows" class="sub">
@@ -173,11 +173,21 @@ button:disabled{opacity:.35;cursor:default}
   <p class="foot">PIMA Concept × ZOVU · wspólny projekt</p>
 </div>
 <script>
-const DEK=[['D1','Dekor 1'],['D2','Dekor 2'],['D3','Dekor 3'],['D4','Dekor 4'],['D5','Dekor 5'],['D6','Dekor 6'],['FD','Fornir dąb naturalny'],['FO','Fornir orzech amerykański']];
+const MODS={
+ core:{n:'moduCORE',tx:'System ekonomiczny. Płyta laminowana <b>Kronospan</b>, grubość <b>18 mm</b>, głębokość 60 cm. Stelaż CORE.',W:[['120','118 cm'],['140','138 cm'],['160','158 cm']],D:['60'],
+  G:[['Kronospan',[['M1','Biel Alpejska','8685 BS'],['M2','Czarny','0190 PE'],['M3','Dąb Evoke Przybrzeżny','K365 PW'],['M4','Dąb Craft Złoty','K003 PW'],['M5','Dąb Truflowy','5194 SN']]]],nar:0,ptp:0,pn2:0,med:0,forbo:0,led:0,pc:0},
+ color:{n:'coloRISE',tx:'Płyta <b>EGGER</b> w kolorach jednolitych, obrzeże <b>2 mm</b>. Wysyłka w cenie. Stelaż CORE.',W:[['120','120 cm'],['140','140 cm'],['160','160 cm'],['180','180 cm']],D:['70','80'],
+  G:[['EGGER, kolory jednolite',[['C1','Biały premium','W1000 ST9'],['C2','Burgund','U399 ST9'],['C3','Niebieski mglisty','U502 ST9'],['C4','Zieleń eukaliptusowa','U604 ST9'],['C5','Kaszmir','U702 ST9'],['C6','Taupe ciemny','U740 ST9'],['C7','Onyx czarny','U960 ST9'],['C8','Czarny','U999 ST7']]]],nar:1,ptp:1,pn2:1,med:1,forbo:0,led:1,pc:1},
+ wood:{n:'woodRISE Light',tx:'Płyta <b>EGGER</b> w dekorach drewna, grubość <b>25 mm</b>, obrzeże <b>2 mm</b>, albo naturalny fornir (tylko 80 cm głębokości, stelaż SELECT).',W:[['120','120 cm'],['140','140 cm'],['160','160 cm'],['180','180 cm']],D:['70','80'],
+  G:[['EGGER, dekory drewna',[['D4','Dąb Vicenza','H3157 ST12'],['D3','Dąb Cuneo brązowy','H3317 ST28'],['D1','Dąb Casella naturalny','H1385 ST40'],['D2','Dąb Casella brązowy','H1386 ST40'],['D6','Orzech Lincoln','H1714 ST19'],['D5','Drewno Bolivar brązowe','H3787 ST19']]],['Fornir naturalny',[['FD','Fornir dąb naturalny','flader'],['FO','Fornir orzech amerykański','flader']]]],nar:1,ptp:1,pn2:1,med:1,forbo:1,led:1,pc:1},
+ solid:{n:'woodRISE Solid',tx:'System premium. Blat z <b>litego drewna dębowego</b>, 80 cm głębokości. Stelaż SELECT.',W:[['120','120 cm'],['140','140 cm'],['160','160 cm'],['180','180 cm']],D:['80'],
+  G:[['Drewno lite',[['SO','Dąb lity, krawędź prosta',''],['SN','Dąb lity, krawędź naturalna','']]]],nar:1,ptp:0,pn2:1,med:1,forbo:1,led:1,pc:1}};
+const ALL=Object.values(MODS).flatMap(m=>m.G.flatMap(g=>g[1]));
+const DEK=ALL.map(x=>[x[0],x[1]]);
 const RAM=[['czarny','Czarny','#1d1d1d'],['bialy','Biały','#f4f4f2']];
-const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false};
+const st={mod:'wood',dekor:'D4',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false};
 const $=(s,r=document)=>[...r.querySelectorAll(s)],stage=document.getElementById('stage'),end=stage.querySelector('.end');
-const pool={},V=20;
+const pool={},V=21;
 function layer(src,cls,parent){if(pool[src])return pool[src];const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src='img/'+src+'.webp?v='+V;
   if(parent)document.getElementById(parent).append(i);else end.before(i);return pool[src]=i}
 function fadeTo(group,src,cls){const g=document.getElementById(group),nxt=layer(src,cls,group);
@@ -185,33 +195,47 @@ function fadeTo(group,src,cls){const g=document.getElementById(group),nxt=layer(
 function show(src,cls,on){if(!on&&!pool[src])return;const el=layer(src,cls);const was=el.classList.contains('on');
   if(on&&!was){el.classList.remove('off');void el.offsetWidth;el.classList.add('on')}
   if(!on&&was){el.classList.remove('on');el.classList.add('off');el.addEventListener('animationend',()=>{if(el.classList.contains('off'))el.classList.remove('off')},{once:true})}}
-const sw=(set,list,bg)=>{const box=document.querySelector(`[data-set=${set}]`);list.forEach((x,i)=>{if(x[0]==='FD'){const g=document.createElement('span');g.className='gap';box.append(g)}const b=document.createElement('button');b.dataset.v=x[0];b.setAttribute('role','radio');b.setAttribute('aria-label',x[1]);b.title=x[1];if(!i)b.classList.add('sel');b.style.background=bg(x);box.append(b)})};
-sw('dekor',DEK,x=>`center/cover url(img/dek_${x[0]}.jpg)`);sw('rama',RAM,x=>x[2]);
-const nm=c=>DEK.find(d=>d[0]===c)[1],rn=c=>RAM.find(r=>r[0]===c)[1];
+const sw=(set,list,bg,box)=>{box=box||document.querySelector(`[data-set=${set}]`);list.forEach((x,i)=>{const b=document.createElement('button');b.dataset.v=x[0];b.setAttribute('role','radio');const t=x[1]+(x[2]?' · '+x[2]:'');b.setAttribute('aria-label',t);b.title=t;if(!i)b.classList.add('sel');b.style.background=bg(x);box.append(b)})};
+sw('rama',RAM,x=>x[2]);
+function buildMod(){const m=MODS[st.mod],box=document.getElementById('dekBox');box.innerHTML='';
+  m.G.forEach(g=>{const l=document.createElement('p');l.className='dgl';l.textContent=g[0];const s_=document.createElement('div');s_.className='sw';s_.dataset.set='dekor';s_.setAttribute('role','radiogroup');s_.setAttribute('aria-label',g[0]);box.append(l,s_);sw('dekor',g[1],x=>`center/cover url(img/dek_${x[0]}.jpg?v=${V})`,s_);s_.querySelectorAll('button').forEach(b=>b.classList.remove('sel'))});
+  if(!m.G.some(g=>g[1].some(x=>x[0]===st.dekor)))st.dekor=m.G[0][1][0][0];
+  box.querySelectorAll('button').forEach(b=>{b.classList.toggle('sel',b.dataset.v===st.dekor);b.setAttribute('aria-checked',b.dataset.v===st.dekor)});
+  const wb=document.querySelector('[data-set=w]'),db=document.querySelector('[data-set=d]');
+  if(!m.W.some(w=>w[0]===st.w))st.w='140';if(!m.D.includes(st.d))st.d=m.D[0];
+  wb.innerHTML=m.W.map(w=>`<button data-v="${w[0]}" role="radio"${w[0]===st.w?' class="sel"':''}>${w[1]}</button>`).join('');
+  db.innerHTML=m.D.map(d=>`<button data-v="${d}" role="radio"${d===st.d?' class="sel"':''}>${d} cm</button>`).join('');
+  document.getElementById('modTx').innerHTML=m.tx;
+  if(!m.nar&&st.nar!=='p')fix('nar','p');if(!m.ptp&&st.pt==='p')fix('pt','0');if(!m.pn2&&st.pn==='2')fix('pn','1');if(!m.med&&st.med!=='0')fix('med','0');
+  ['forbo','led','pc'].forEach(k=>{const b=document.querySelector(`[data-t=${k}]`);b.hidden=!m[k];if(!m[k]&&st[k]){st[k]=false;b.classList.remove('sel');b.setAttribute('aria-pressed',false)}});
+  document.getElementById('rNar').hidden=!m.nar;document.getElementById('rMed').hidden=!m.med;document.getElementById('ptP').hidden=!m.ptp;document.querySelector('[data-set=pn] [data-v="2"]').hidden=!m.pn2}
+const nm=c=>DEK.find(d=>d[0]===c)[1],code=c=>ALL.find(d=>d[0]===c)[2],rn=c=>RAM.find(r=>r[0]===c)[1];
 const PRZ={'0':'brak','o1':'1 okrągły Ø80','o2':'2 okrągłe Ø80','p1':'1 prostokątny','p2':'2 prostokątne'};
 const MED={'0':'','g':'gniazdo potrójne 230V + USB','i':'ładowarka indukcyjna'};
 function fix(set,v){const b=document.querySelector(`[data-set=${set}] [data-v="${v}"]`);b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});st[set]=v}
-let tok=0,pre=0;
+let tok=0,pre=0;const tk=(d,sh,wd)=>d==='SN'?'top_SO_n_'+wd:'top_'+d+'_'+sh+'_'+wd;
 function preload(){const L=[],W=['120','140','160','180'],D=['70','80'];
-  W.forEach(w=>D.forEach(d=>L.push('bg_'+w+d,'top_'+st.dekor+'_p_'+w+d)));W.forEach(w=>['czarny','bialy'].forEach(r=>L.push('rama_'+r+'_'+w,'rama_'+r+'_'+w+'_r')));
-  DEK.forEach(x=>W.forEach(w=>D.forEach(d=>L.push('top_'+x[0]+'_p_'+w+d))));DEK.forEach(x=>W.forEach(w=>D.forEach(d=>L.push('top_'+x[0]+'_r_'+w+d))));
+  const m=MODS[st.mod],mw=m.W.map(x=>x[0]),md=m.D,dk=m.G.flatMap(g=>g[1].map(x=>x[0]));
+  mw.forEach(w=>md.forEach(d=>L.push('bg_'+w+d,tk(st.dekor,'p',w+d))));mw.forEach(w=>['czarny','bialy'].forEach(r=>L.push('rama_'+r+'_'+w,'rama_'+r+'_'+w+'_r')));
+  dk.forEach(x=>mw.forEach(w=>md.forEach(d=>{L.push(tk(x,'p',w+d));if(m.nar)L.push(tk(x,'r',w+d))})));
   const q=[...new Set(L)].filter(k=>!pool[k]);let n=0;const next=()=>{const k=q.shift();if(!k)return;const i=new Image();i.onload=i.onerror=next;i.src='img/'+k+'.webp?v='+V};for(;n<3;n++)next()}
 function render(){
-  const forn=st.dekor[0]==='F';
+  const forn=st.dekor[0]==='F',sel_=st.mod==='solid'||forn;
   if(forn&&st.d!=='80')fix('d','80');
-  document.querySelector('[data-set=d] [data-v="70"]').disabled=forn;
+  const d70=document.querySelector('[data-set=d] [data-v="70"]');if(d70)d70.disabled=forn;
+  if(st.dekor==='SN'&&st.nar!=='p')fix('nar','p');document.querySelector('[data-set=nar] [data-v="r"]').disabled=st.dekor==='SN';
   
   st.prz=st.pt==='0'?'0':st.pt+st.pn;document.getElementById('pnRow').hidden=st.pt==='0';document.getElementById('gnRows').hidden=st.med!=='g';document.getElementById('gpRow').hidden=st.med==='0';document.getElementById('psRow').hidden=!st.pc;
   const gb=b=>document.querySelector(`[data-set=gp] [data-v="${b}"]`),gn=st.med==='g',rp=gn&&st.pt==='p';
   if(st.gp==='S')fix('gp','P');gb('S').hidden=true;
   st.prz=st.pt==='0'?'0':st.pt+st.pn;
   const WD=st.w+st.d,shape=st.nar==='r'?'r':'p';
-  const groups=[['gS','bg_'+WD,'lay'],['gR','rama_'+st.rama+'_'+st.w+(st.nar==='r'?'_r':''),'lay'],['gT','top_'+st.dekor+'_'+shape+'_'+WD,'lay']];const want=new Map();
+  const groups=[['gS','bg_'+WD,'lay'],['gR','rama_'+st.rama+'_'+st.w+(st.nar==='r'?'_r':''),'lay'],['gT',tk(st.dekor,shape,WD),'lay']];const want=new Map();
   const ovs={otw_R:['o1','o2'].includes(st.prz),otw_L:st.prz==='o2',prz_R:['p1','p2'].includes(st.prz),prz_L:st.prz==='p2',forbo:st.forbo};
   ['L','S','P'].forEach(p=>ovs['lad_'+p]=st.med==='i'&&st.gp===p);['L','P'].forEach(p=>['c','b'].forEach(k=>ovs['pc_'+p+'_'+k]=st.pc&&st.ps===p&&(st.rama==='bialy'?'b':'c')===k));
   ['c','b'].forEach(k=>['L','S','P'].forEach(p=>ovs['gn_'+k+'_'+p]=st.med==='g'&&st.gk===k&&st.gp===p));
-  ['120','140','160','180'].forEach(w=>['70','80'].forEach(d=>{const t=w+d;if(t!==WD)return;Object.keys(ovs).forEach(k=>ovs[k]&&want.set('ov_'+k+'_'+t,k.startsWith('pc')?'ov pcl':'ov'));if(st.led)want.set('led_'+t,'ov led ledl')}));
-  ['mon1','mon2','mon3'].forEach(g=>{if(st.mon===g.slice(3)){want.set('sh_'+g,'ax shd');want.set('col_'+g,'ax')}});
+  ['120','140','160','180'].forEach(w=>['60','70','80'].forEach(d=>{const t=w+d;if(t!==WD)return;Object.keys(ovs).forEach(k=>ovs[k]&&want.set('ov_'+k+'_'+t,k.startsWith('pc')?'ov pcl':'ov'));if(st.led)want.set('led_'+t,'ov led ledl')}));
+  ['mon1','mon2','mon3'].forEach(g=>{if(st.mon===g.slice(3)){const q=st.d==='60'?'_60':'';want.set('sh_'+g+q,'ax shd');want.set('col_'+g+q,'ax')}});
   ['klaw'].forEach(k=>{if(st[k]){want.set('sh_'+k,'ax shd');want.set('col_'+k,'ax')}});
   const my=++tok,dec=i=>i.decode?i.decode().catch(()=>{}):Promise.resolve();
   Promise.all([...groups.map(g=>dec(layer(g[1],g[2],g[0]))),...[...want].map(([s_,c])=>dec(layer(s_,c)))]).then(()=>{if(my!==tok)return;requestAnimationFrame(()=>{
@@ -219,21 +243,23 @@ function render(){
     want.forEach((c,s_)=>show(s_,c,true));
     Object.keys(pool).forEach(k=>{const el=pool[k];if(!want.has(k)&&el.classList.contains('on')&&!el.parentNode.classList.contains('grp'))show(k,'',false)});
     if(!pre){pre=1;preload()}})});
-  document.getElementById('nDek').textContent=nm(st.dekor);
+  document.getElementById('nDek').innerHTML=nm(st.dekor)+(code(st.dekor)?'<small>'+code(st.dekor)+'</small>':'');
   document.getElementById('nRam').textContent=rn(st.rama);
-  const stel=forn?'SELECT':'CORE';
-  document.getElementById('nStel').innerHTML=forn
+  const stel=sel_?'SELECT':'CORE';
+  document.getElementById('nStel').innerHTML=sel_
    ?'<b>SELECT</b> — do blatów fornirowanych: trzykolumnowy, dwusilnikowy, 38 mm/s, pilot z wyświetlaczem i pamięcią 3 pozycji, antykolizja żyroskopowa, skrzynka pod blatem, stopy 740 mm, udźwig 100 kg, gwarancja 5 lat. Na zdjęciu poglądowo stelaż CORE.'
    :'<b>CORE</b> — dwukolumnowy, dwusilnikowy, 30 mm/s, pilot z wyświetlaczem i pamięcią 3 pozycji, antykolizja żyroskopowa, bez skrzynki kontrolnej, stopy 580 mm, udźwig 100 kg, gwarancja 5 lat.';
-  document.getElementById('tag').textContent=nm(st.dekor)+' · '+st.w+'×'+st.d+' cm';
+  const wl=MODS[st.mod].W.find(x=>x[0]===st.w)[1].replace(' cm','');document.getElementById('tag').textContent=MODS[st.mod].n+' · '+nm(st.dekor)+' · '+wl+'×'+st.d+' cm';
   const obr=[st.nar==='r'?'narożniki R80':'',st.prz!=='0'?PRZ[st.prz]:'',MED[st.med]+(st.med!=='0'?' ('+(st.med==='g'?(st.gk==='c'?'czarne':'białe')+', ':'')+{L:'z lewej',S:'na środku',P:'z prawej'}[st.gp]+')':''),st.forbo?'mata Forbo':'',st.led?'podświetlenie LED':''].filter(Boolean);
-  const body='woodRISE Light — mój zestaw\nBlat: '+nm(st.dekor)+', '+st.w+'×'+st.d+' cm, 25 mm\nObróbka: '+(obr.join(', ')||'brak')+'\nStelaż: '+stel+', '+rn(st.rama).toLowerCase()+(st.pc?', uchwyt na komputer przy '+(st.ps==='L'?'lewej':'prawej')+' nodze':'');
-  document.getElementById('sumMail').href='mailto:zovu.pl@gmail.com?subject='+encodeURIComponent('woodRISE Light — mój zestaw')+'&body='+encodeURIComponent(body);
+  const body=MODS[st.mod].n+' — mój zestaw\nBlat: '+nm(st.dekor)+(code(st.dekor)?' ('+code(st.dekor)+')':'')+', '+wl+'×'+st.d+' cm\nObróbka: '+(obr.join(', ')||'brak')+'\nStelaż: '+stel+', '+rn(st.rama).toLowerCase()+(st.pc?', uchwyt na komputer przy '+(st.ps==='L'?'lewej':'prawej')+' nodze':'');
+  document.getElementById('sumMail').href='mailto:zovu.pl@gmail.com?subject='+encodeURIComponent(MODS[st.mod].n+' — mój zestaw')+'&body='+encodeURIComponent(body);
 }
-$('[role=radiogroup]').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;fix(box.dataset.set,b.dataset.v);render()}));
+document.querySelector('.panel').addEventListener('click',e=>{const b=e.target.closest('[role=radiogroup] button');if(!b||b.disabled)return;const box=b.closest('[role=radiogroup]'),set=box.dataset.set;
+  if(set==='dekor'){document.querySelectorAll('#dekBox button').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-checked',x===b)});st.dekor=b.dataset.v}else fix(set,b.dataset.v);
+  if(set==='mod'){buildMod();pre=0}render()});
 $('.tg').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;st[b.dataset.t]=!st[b.dataset.t];b.classList.toggle('sel',st[b.dataset.t]);b.setAttribute('aria-pressed',st[b.dataset.t]);render()}));
 $('.tabs button').forEach(b=>b.addEventListener('click',()=>{$('.tabs button').forEach(x=>x.classList.toggle('sel',x===b));$('.pane').forEach(p=>p.classList.toggle('sel',p.id==='p-'+b.dataset.p))}));
-render();
+buildMod();render();
 </script>
 </body>
 </html>
