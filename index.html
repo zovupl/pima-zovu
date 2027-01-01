@@ -177,7 +177,7 @@ const DEK=[['D1','Dekor 1'],['D2','Dekor 2'],['D3','Dekor 3'],['D4','Dekor 4'],[
 const RAM=[['czarny','Czarny','#1d1d1d'],['bialy','Biały','#f4f4f2']];
 const st={dekor:'D1',w:'140',d:'70',nar:'p',pt:'0',pn:'1',med:'0',gk:'c',gp:'P',forbo:false,led:false,pc:false,ps:'P',rama:'czarny',mon:'0',klaw:false};
 const $=(s,r=document)=>[...r.querySelectorAll(s)],stage=document.getElementById('stage'),end=stage.querySelector('.end');
-const pool={},V=16;
+const pool={},V=19;
 function layer(src,cls,parent){if(pool[src])return pool[src];const i=new Image();i.className='sc '+cls;i.alt='';i.decoding='async';i.src='img/'+src+'.webp?v='+V;
   if(parent)document.getElementById(parent).append(i);else end.before(i);return pool[src]=i}
 function fadeTo(group,src,cls){const g=document.getElementById(group),nxt=layer(src,cls,group);
