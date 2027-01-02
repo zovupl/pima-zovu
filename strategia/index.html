@@ -69,7 +69,7 @@ th{font:700 14px/1.3 var(--txt);background:var(--sand)}
 .offers{display:grid;gap:12px;margin-top:40px}
 @media(min-width:900px){.offers{grid-template-columns:repeat(3,1fr)}}
 .offers>div{background:#fff;padding:28px;display:flex;flex-direction:column;gap:16px}
-.offers .price{font:800 clamp(30px,3vw,40px)/1 var(--disp);letter-spacing:-.03em}
+.offers .price{font:800 clamp(24px,2.4vw,30px)/1.1 var(--disp);letter-spacing:-.03em}
 .offers .price small{font:500 15px/1.3 var(--txt);color:var(--muted);letter-spacing:0;display:block;margin-top:6px}
 .offers ul.l{font-size:15px;gap:9px}
 .offers ul.l li::before{width:8px;height:8px}
@@ -94,7 +94,7 @@ footer{padding:32px var(--m) 48px;max-width:1240px;margin:0 auto;font-size:14px;
 <main class="wrap">
   <div class="hero">
     <h1>Strategia wejścia moduRISE</h1>
-    <p class="lead">Jak w 12 miesięcy dojść od pierwszego zamówienia do 50 biurek miesięcznie, bez przepalania budżetu. Do tego trzy osobne oferty.</p>
+    <p class="lead">Plan na pierwsze trzy miesiące: od startu sklepu do 10 biurek miesięcznie, bez przepalania budżetu. Do tego trzy osobne oferty.</p>
     <p class="meta">Przygotowane przez ZOVU dla PIMA Concept · styczeń 2027</p>
     <div class="hero-img"><img src="img/color.jpg" alt="Biurko coloRISE w kolorze Niebieski mglisty" width="900" height="900"><img src="img/solid.jpg" alt="Biurko woodRISE Solid z litego dębu" width="900" height="900"><img src="img/core.jpg" alt="Biurko moduCORE z dwoma monitorami" width="900" height="900"></div>
   </div>
@@ -175,34 +175,61 @@ footer{padding:32px var(--m) 48px;max-width:1240px;margin:0 auto;font-size:14px;
   </section>
 
   <section id="plan">
-    <h2>Plan na 12 miesięcy</h2>
+    <div class="two">
+      <h2>Plan na pierwsze 3 miesiące</h2>
+      <p class="big">Najpierw porządny start i dane, potem tylko to, co sprzedaje. Każdy etap kończy się raportem i decyzją, co robimy dalej.</p>
+    </div>
     <div class="phase">
-      <div><div class="when">Styczeń<small>przed startem sklepu</small></div>
-        <ul class="l"><li>Profile Instagram, Facebook, TikTok i Pinterest w stylu księgi znaku, pierwsze 9 postów przed startem.</li><li>Analityka: GA4, Meta Pixel z Conversions API, Google Merchant Center, Microsoft Clarity. Dane tylko po zgodzie na cookies.</li><li>Lista mailowa „powiadom o starcie” z rabatem na pierwsze zamówienie.</li></ul></div>
-      <div><div class="when">Miesiące 1–3<small>cel: 10 biurek miesięcznie</small></div>
-        <ul class="l"><li>Google: wyszukiwarka i Zakupy na frazy z intencją zakupu, np. „biurko regulowane elektrycznie”, „biurko z regulacją wysokości 160”.</li><li>Meta: reklamy z konfiguratorem i wizualizacjami, remarketing osób, które składały biurko i nie kupiły.</li><li>Allegro jako dodatkowy kanał obrotu dla moduCORE i coloRISE, bez psucia cen w sklepie.</li><li>Testujemy 3–4 kreacje tygodniowo, zostawiamy te, które sprzedają.</li></ul></div>
-      <div><div class="when">Miesiące 4–6<small>cel: 20–25 biurek miesięcznie</small></div>
-        <ul class="l"><li>Zdjęcia i filmy od pierwszych klientów, opinie na stronie i w reklamach.</li><li>Mikroinfluencerzy z tematów home office, montażu, programowania i grafiki. Barter albo małe stawki, bez drogich kampanii.</li><li>Newsletter co 1–2 tygodnie: dekory, aranżacje, porady ergonomiczne.</li></ul></div>
-      <div><div class="when">Miesiące 7–12<small>cel: około 50 biurek miesięcznie</small></div>
-        <ul class="l"><li>Skalowanie kampanii, które mają najniższy koszt sprzedaży.</li><li>Oferta dla firm i biur: kilka stanowisk w jednym dekorze, faktura VAT, wycena w 24 godziny.</li><li>Nowe dekory i akcesoria jako powód do komunikacji, bez wyprzedaży co tydzień.</li></ul></div>
+      <div><div class="when">Przed startem<small>styczeń, 2–3 tygodnie</small></div>
+        <ul class="l">
+          <li>Profile Instagram, Facebook, TikTok i Pinterest w stylu księgi znaku. 9 postów gotowych przed startem, żeby profil nie był pusty.</li>
+          <li>Analityka od pierwszego dnia: GA4, Meta Pixel z Conversions API, Google Merchant Center, Microsoft Clarity. Dane tylko po zgodzie na cookies.</li>
+          <li>Konta reklamowe Meta i Google, katalog produktów z wizualizacjami każdego dekoru.</li>
+          <li>Pierwsza paczka kreacji: packshoty, aranżacje, krótkie rolki z konfiguratorem.</li>
+          <li>Strona „powiadom o starcie” i zbieranie adresów z rabatem na pierwsze zamówienie.</li>
+        </ul></div>
+      <div><div class="when">Miesiąc 1<small>start sklepu, cel: pierwsze zamówienia i dane</small></div>
+        <ul class="l">
+          <li>Mail do listy „powiadom o starcie” w dniu otwarcia.</li>
+          <li>Google: wyszukiwarka na frazy z intencją zakupu, np. „biurko regulowane elektrycznie”, „biurko z regulacją wysokości 160”, oraz Zakupy Google.</li>
+          <li>Meta: reklamy z konfiguratorem i zmianą dekoru na oczach widza. 3–4 kreacje tygodniowo w teście.</li>
+          <li>Social media: 3 posty i 2–3 rolki tygodniowo. Pokazujemy dekory, produkcję blatów i pracę na stojąco.</li>
+          <li>Po 2 tygodniach pierwszy przegląd: które frazy i kreacje dają kliknięcia w konfigurator i koszyk.</li>
+        </ul></div>
+      <div><div class="when">Miesiąc 2<small>optymalizacja, cel: około 5 biurek</small></div>
+        <ul class="l">
+          <li>Wyłączamy słabe frazy i kreacje, budżet przesuwamy na te, które dają koszyki.</li>
+          <li>Remarketing: osoby, które złożyły biurko w konfiguratorze albo porzuciły koszyk, widzą swój dekor jeszcze raz.</li>
+          <li>Po każdej dostawie prośba o opinię i zdjęcie biurka u klienta.</li>
+          <li>Start na Allegro dla moduCORE i coloRISE, z tymi samymi cenami co w sklepie.</li>
+          <li>Pierwsi 2–3 mikrotwórcy z tematów home office, montażu i programowania, na barter.</li>
+        </ul></div>
+      <div><div class="when">Miesiąc 3<small>skalowanie, cel: 10 biurek miesięcznie</small></div>
+        <ul class="l">
+          <li>Więcej budżetu tylko tam, gdzie koszt sprzedaży jest w normie.</li>
+          <li>Reklamy ze zdjęciami i opiniami pierwszych klientów.</li>
+          <li>Pierwszy newsletter z nowościami i aranżacjami.</li>
+          <li>Podsumowanie kwartału i plan na kolejne miesiące, na podstawie prawdziwych liczb, nie założeń.</li>
+        </ul></div>
     </div>
   </section>
 
   <section id="liczby">
     <div class="two">
-      <h2>Liczby i budżet</h2>
+      <h2>Co mierzymy</h2>
       <div>
         <p class="big">Przy średnim zamówieniu około 1 900 zł celujemy w koszt pozyskania sprzedaży poniżej 250 zł.</p>
-        <p>To szacunek na start. Prawdziwe liczby poznamy po 4–6 tygodniach testów i od nich ustawimy budżet na kolejne miesiące.</p>
+        <p>To punkt odniesienia na start. Budżet reklam ustalimy razem i zaczniemy od małego testu. Po 4–6 tygodniach będziemy wiedzieć, ile naprawdę kosztuje sprzedaż biurka.</p>
       </div>
     </div>
     <div class="tw"><table>
-      <tr><th>Etap</th><th>Biurek miesięcznie</th><th>Budżet reklam miesięcznie</th><th>Co mierzymy co tydzień</th></tr>
-      <tr><td>Miesiące 1–3</td><td>do 10</td><td>2 000–3 000 zł</td><td>koszt sprzedaży, współczynnik konwersji, porzucone konfiguracje</td></tr>
-      <tr><td>Miesiące 4–6</td><td>20–25</td><td>4 000–6 000 zł</td><td>zwrot z reklam (ROAS), udział sprzedaży z remarketingu</td></tr>
-      <tr><td>Miesiące 7–12</td><td>około 50</td><td>8 000–12 000 zł</td><td>koszt sprzedaży w każdej linii, marża po reklamie</td></tr>
+      <tr><th>Etap</th><th>Cel</th><th>Co sprawdzamy co tydzień</th></tr>
+      <tr><td>Przed startem</td><td>wszystko mierzy się od pierwszego dnia</td><td>czy zdarzenia zapisują się w GA4, Meta i Google</td></tr>
+      <tr><td>Miesiąc 1</td><td>pierwsze zamówienia</td><td>koszt kliknięcia, wejścia do konfiguratora, dodania do koszyka</td></tr>
+      <tr><td>Miesiąc 2</td><td>około 5 biurek</td><td>koszt sprzedaży, porzucone konfiguracje i koszyki, opinie</td></tr>
+      <tr><td>Miesiąc 3</td><td>10 biurek miesięcznie</td><td>koszt sprzedaży w każdej linii, zwrot z reklam</td></tr>
     </table></div>
-    <p class="note">Budżet reklam płaci PIMA Concept bezpośrednio do Meta i Google. Nie jest częścią naszej opłaty.</p>
+    <p class="note">Budżet reklam płaci PIMA Concept bezpośrednio do Meta i Google.</p>
     <div class="two r" style="margin-top:64px">
       <div>
         <h3>Raport co tydzień, na stronie</h3>
@@ -237,16 +264,16 @@ footer{padding:32px var(--m) 48px;max-width:1240px;margin:0 auto;font-size:14px;
     </div>
     <div class="offers">
       <div><h3>Wizualizacje</h3>
-        <div class="price">4 900 zł<small>jednorazowo, netto</small></div>
+        <div class="price">Wycena na rozmowie</div>
         <ul class="l"><li>Wszystkie konfiguracje z arkusza: packshoty i aranżacje we wnętrzach.</li><li>Na modelach z SketchUpa, realistycznie, w jednym stylu.</li><li>Warstwy do konfiguratora: dekory, stelaże, dodatki, tak jak w próbce.</li><li>Pliki do sklepu, reklam i social mediów.</li></ul></div>
       <div><h3>Marketing</h3>
-        <div class="price">od 2 500 zł<small>miesięcznie, netto, plus budżet reklam</small></div>
+        <div class="price">Wycena na rozmowie</div>
         <ul class="l"><li>Strategia i plan treści co miesiąc.</li><li>Instagram, Facebook, TikTok i Pinterest: posty, rolki, stories.</li><li>Kampanie Meta i Google: ustawienie, testy, optymalizacja.</li><li>Analityka i raport co tydzień na stronie pod hasłem.</li><li>Asystent AI pilnujący kampanii.</li></ul></div>
       <div><h3>Budowa sklepu</h3>
-        <div class="price">4 000 zł<small>jednorazowo, netto</small></div>
+        <div class="price">Wycena na rozmowie</div>
         <ul class="l"><li>Sklep na Shopify we własnym szablonie według księgi znaku.</li><li>Konfigurator na karcie produktu, ten sam co w próbce.</li><li>Struktura czterech linii, płatności, dostawy, strony prawne.</li><li>GA4, Pixel, zgody cookies, podstawowe SEO, szybkość.</li></ul></div>
     </div>
-    <p class="note">Przy wszystkich trzech ofertach razem przygotujemy osobną, niższą wycenę.</p>
+    <p class="note">Wyceny przedstawimy po krótkiej rozmowie, gdy ustalimy zakres. Przy wszystkich trzech ofertach razem przygotujemy wycenę łączną.</p>
   </section>
 </main>
 
